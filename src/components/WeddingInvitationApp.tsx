@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ChevronRight, Menu, X } from "lucide-react";
 import { OpeningSection } from "./OpeningSection";
+import { DesktopShowcasePanel } from "./DesktopShowcasePanel";
 import { WelcomeSection } from "./WelcomeSection";
 import { CoupleSection } from "./CoupleSection";
 import { CountdownSection } from "./CountdownSection";
@@ -160,8 +161,11 @@ export function WeddingInvitationApp({
   return (
     <div
       ref={containerRef}
-      className="min-h-screen w-full bg-[#43070D] bg-[radial-gradient(ellipse_at_top,_#650D16_0%,_#43070D_55%,_#290307_100%)] flex justify-center"
+      className="min-h-screen w-full bg-[#43070D] bg-[radial-gradient(ellipse_at_top,_#650D16_0%,_#43070D_55%,_#290307_100%)] lg:grid lg:grid-cols-[1fr_520px] xl:grid-cols-[1fr_560px]"
     >
+      {/* Persistent Split-Screen Left Showcase on Laptop/Desktop (lg+) */}
+      <DesktopShowcasePanel />
+
       {/* Initial Royal Loading Transition Curtain */}
       <AnimatePresence>
         {showSplash && (
@@ -182,36 +186,37 @@ export function WeddingInvitationApp({
         )}
       </AnimatePresence>
 
-      {/* Switch cleanly between Standalone Cover Page & Opened Invitation Content */}
-      <AnimatePresence mode="wait">
-        {!isOpened ? (
-          <motion.div
-            key="cover-page"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -24, scale: 0.98 }}
-            transition={{ duration: 0.55, ease: "easeInOut" }}
-            className="w-full"
-          >
-            <OpeningSection
-              guestName={guestName}
-              isPlaying={isPlaying}
-              onOpenInvitation={handleOpenInvitation}
-              onToggleMusic={handleToggleMusic}
-            />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="invitation-pages"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="w-full flex justify-center"
-          >
-            <ScrollProgress />
+      {/* Right Column (Standalone Cover -> Opened Invitation Pages) */}
+      <div className="w-full min-w-0 flex justify-center lg:block">
+        <AnimatePresence mode="wait">
+          {!isOpened ? (
+            <motion.div
+              key="cover-page"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, y: -24, scale: 0.98 }}
+              transition={{ duration: 0.55, ease: "easeInOut" }}
+              className="w-full"
+            >
+              <OpeningSection
+                guestName={guestName}
+                isPlaying={isPlaying}
+                onOpenInvitation={handleOpenInvitation}
+                onToggleMusic={handleToggleMusic}
+              />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="invitation-pages"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              className="w-full flex justify-center lg:block"
+            >
+              <ScrollProgress />
 
-            <main className="relative w-full max-w-[540px] md:max-w-[600px] lg:max-w-[660px] min-h-screen bg-[#650D16] shadow-[0_0_90px_rgba(0,0,0,0.75)] md:border-x md:border-[#D4AF65]/40 overflow-x-clip">
+              <main className="relative w-full max-w-[540px] md:max-w-[600px] lg:max-w-none min-h-screen bg-[#650D16] shadow-[0_0_90px_rgba(0,0,0,0.75)] md:border-x md:border-[#D4AF65]/40 lg:border-x-0 overflow-x-clip">
               {/* Top Royal Bar inside Opened Invitation */}
               <header className="sticky top-0 z-40 flex items-center justify-between px-4 py-2.5 bg-[#43070D]/92 backdrop-blur-md border-b border-[#D4AF65]/40">
                 <button
@@ -320,9 +325,10 @@ export function WeddingInvitationApp({
 
               <ClosingSection />
             </main>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* Keep audio player mounted across cover <-> invitation transition */}
       <div className={isOpened ? "block" : "hidden"}>

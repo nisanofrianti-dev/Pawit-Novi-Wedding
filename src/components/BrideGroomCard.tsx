@@ -131,8 +131,8 @@ export function BrideGroomCard({
           <h3
             className={`mt-1.5 font-serif-body font-semibold text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] tracking-[-0.01em] whitespace-nowrap ${
               isBride
-                ? "text-[1.42rem] sm:text-[1.45rem]"
-                : "text-[1.28rem] sm:text-[1.34rem]"
+                ? "text-[1.42rem] sm:text-[1.45rem] lg:text-[1.28rem] xl:text-[1.34rem]"
+                : "text-[1.28rem] sm:text-[1.34rem] lg:text-[1.16rem] xl:text-[1.22rem]"
             }`}
           >
             {person.fullName}

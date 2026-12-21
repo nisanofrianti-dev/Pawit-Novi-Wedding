@@ -47,15 +47,15 @@ export function OpeningSection({
   return (
     <section
       id="opening"
-      className="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-[#43070D] bg-[radial-gradient(ellipse_at_center,_#650D16_0%,_#43070D_60%,_#290307_100%)] sm:py-4 sm:px-4"
+      className="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-[#43070D] bg-[radial-gradient(ellipse_at_center,_#650D16_0%,_#43070D_60%,_#290307_100%)] sm:py-4 sm:px-4 lg:p-0 lg:block"
     >
       {/* Semantic heading for accessibility & SEO */}
       <h1 className="sr-only">
         {weddingConfig.brandTitle} — {weddingConfig.eventDateDisplay}
       </h1>
 
-      {/* Standalone Cover Frame: Fullscreen on Mobile, 9:16 Royal Card fitted to viewport on Desktop */}
-      <div className="relative w-full h-[100dvh] sm:h-[94dvh] sm:max-h-[900px] sm:w-auto sm:aspect-[9/16] max-w-[540px] sm:rounded-3xl sm:border-2 sm:border-[#D4AF65]/65 overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)] bg-[#43070D]">
+      {/* Standalone Cover Frame: Fullscreen on Mobile, 9:16 Card on Tablet, Flush Right Column on Laptop (lg+) */}
+      <div className="relative w-full h-[100dvh] sm:h-[94dvh] sm:max-h-[900px] sm:w-auto sm:aspect-[9/16] max-w-[540px] sm:rounded-3xl sm:border-2 sm:border-[#D4AF65]/65 lg:w-full lg:h-[100dvh] lg:max-h-none lg:max-w-none lg:aspect-auto lg:rounded-none lg:border-0 overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)] bg-[#43070D]">
         {/* Original High-Res Gambar 1 Cover */}
         <motion.div
           initial={{ opacity: 0, scale: 1.04 }}
