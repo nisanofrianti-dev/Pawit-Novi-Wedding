@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --maroon: #650D16;
+  --burgundy: #43070D;
+  --emerald: #064D3B;
+  --gold: #D4AF65;
+  --gold-light: #F0D696;
+  --gold-dark: #9D7631;
+  --ivory: #F5E8D0;
+  --ivory-soft: #FAF2E4;
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #43070D;
+    color: #43070D;
+    font-family: var(--font-cormorant), Georgia, serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.font-serif-body {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+.font-ui {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Songket Palembang & Royal Batik subtle repeating SVG background patterns */
+.pattern-songket-maroon {
+  background-color: #650D16;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 101, 0.14) 0%, transparent 58%),
+    url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF65' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpath d='M36 4 L68 36 L36 68 L4 36 Z'/%3E%3Cpath d='M36 14 L58 36 L36 58 L14 36 Z'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M0 0 L14 14 M72 0 L58 14 M0 72 L14 58 M72 72 L58 58'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-ivory-parchment {
+  background-color: #F5E8D0;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(255, 252, 245, 0.72) 0%, rgba(245, 232, 208, 0.92) 70%),
+    url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-opacity='0.10' stroke-width='0.8'%3E%3Cpath d='M32 6 L58 32 L32 58 L6 32 Z'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-emerald-songket {
+  background-color: #064D3B;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(16, 122, 92, 0.35) 0%, rgba(4, 52, 40, 0.95) 85%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF65' stroke-opacity='0.18' stroke-width='0.9'%3E%3Cpath d='M30 3 L57 30 L30 57 L3 30 Z'/%3E%3Cpath d='M30 14 L46 30 L30 46 L14 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Gold metallic gradient & luxury card borders */
+.gold-gradient-btn {
+  background: linear-gradient(135deg, #b88b3a 0%, #e7c87d 45%, #d4af65 70%, #9f752b 100%);
+  box-shadow: 0 4px 14px rgba(67, 7, 13, 0.35), inset 0 1px 1px rgba(255, 245, 214, 0.7);
+}
+
+.emerald-royal-btn {
+  background: linear-gradient(180deg, #0b664f 0%, #064D3B 65%, #033326 100%);
+  border: 1.5px solid #D4AF65;
+  box-shadow: 0 6px 18px rgba(4, 38, 29, 0.45), inset 0 1px 0 rgba(240, 214, 150, 0.45);
+}
+
+.royal-gold-card {
+  background: linear-gradient(180deg, #FAF1DF 0%, #F5E8D0 100%);
+  border: 1.5px solid #D4AF65;
+  box-shadow: 0 10px 28px rgba(32, 4, 8, 0.25), inset 0 0 0 4px rgba(212, 175, 101, 0.22);
+}
+
+/* ===================================================
+   CONTINUOUS VIDEO-LIKE ORNAMENT ANIMATIONS
+   =================================================== */
+
+@keyframes swayGentle {
+  0%, 100% {
+    transform: rotate(-2.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(2px);
+  }
+}
+
+@keyframes flowerBreeze {
+  0%, 100% {
+    transform: rotate(-1.8deg) scale(1);
+  }
+  50% {
+    transform: rotate(2.2deg) scale(1.02);
+  }
+}
+
+@keyframes leafBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.6deg);
+  }
+}
+
+@keyframes carvingFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-18px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(18px);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(-18px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes goldSparkle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+  }
+  35% {
+    opacity: 0.9;
+    transform: translateY(-8px) scale(1.1);
+  }
+  70% {
+    opacity: 0.55;
+    transform: translateY(-22px) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-36px) scale(0.4);
+  }
+}
+
+@keyframes pulseRoyal {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 6px 18px rgba(6, 77, 59, 0.45), 0 0 0 0 rgba(212, 175, 101, 0.55);
+  }
+  50% {
+    transform: scale(1.025);
+    box-shadow: 0 8px 24px rgba(6, 77, 59, 0.55), 0 0 0 9px rgba(212, 175, 101, 0);
+  }
+}
+
+@keyframes shimmerGold {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-sway-gentle {
+  transform-origin: top center;
+  animation: swayGentle 5.5s ease-in-out infinite;
+}
+
+.animate-flower-breeze {
+  transform-origin: bottom center;
+  animation: flowerBreeze 6.2s ease-in-out infinite;
+}
+
+.animate-leaf-bob {
+  animation: leafBob 5s ease-in-out infinite;
+}
+
+.animate-carving-float {
+  animation: carvingFloat 6.8s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 14s ease-in-out infinite;
+}
+
+.animate-pulse-royal {
+  animation: pulseRoyal 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway-gentle,
+  .animate-flower-breeze,
+  .animate-leaf-bob,
+  .animate-carving-float,
+  .animate-cloud-drift,
+  .animate-pulse-royal {
+    animation: none;
+  }
+}
