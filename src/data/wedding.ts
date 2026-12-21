@@ -238,20 +238,5 @@ export const weddingConfig = {
     startOffsetSeconds: 5.05,
   },
 
-  initialWishes: [
-    {
-      id: "sample-1",
-      sender_name: "Keluarga Besar Palembang",
-      message:
-        "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah.",
-      created_at: "2026-12-01T09:00:00+07:00",
-    },
-    {
-      id: "sample-2",
-      sender_name: "Sahabat Jawa & Nusantara",
-      message:
-        "Selamat menempuh hidup baru Pawit & Novi! Semoga selalu diberkahi kebahagiaan dan langgeng hingga akhir hayat.",
-      created_at: "2026-12-02T14:30:00+07:00",
-    },
-  ] satisfies WishItem[],
+  initialWishes: [] satisfies WishItem[],
 };

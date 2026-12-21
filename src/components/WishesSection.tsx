@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Heart, MessageSquareHeart } from "lucide-react";
-import { weddingConfig, type WishItem } from "@/data/wedding";
+import { type WishItem } from "@/data/wedding";
 import { SectionHeading } from "./AnimatedOrnaments";
 
 interface WishesSectionProps {
@@ -23,7 +23,7 @@ export function WishesSection({
     defaultGuestName !== "Tamu Undangan" ? defaultGuestName : ""
   );
   const [message, setMessage] = useState("");
-  const [wishes, setWishes] = useState<WishItem[]>(weddingConfig.initialWishes);
+  const [wishes, setWishes] = useState<WishItem[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -42,11 +42,7 @@ export function WishesSection({
         if (res.ok) {
           const data = await res.json();
           if (data?.configured && active) {
-            setWishes(
-              Array.isArray(data.wishes) && data.wishes.length > 0
-                ? data.wishes
-                : weddingConfig.initialWishes
-            );
+            setWishes(Array.isArray(data.wishes) ? data.wishes : []);
             return;
           }
         }
@@ -59,7 +55,7 @@ export function WishesSection({
           const savedRaw = window.localStorage.getItem(LOCAL_WISHES_KEY);
           if (savedRaw) {
             const saved = JSON.parse(savedRaw) as WishItem[];
-            setWishes([...saved, ...weddingConfig.initialWishes]);
+            setWishes(saved);
           }
         } catch {
           // ignore localStorage read failure
@@ -210,29 +206,31 @@ export function WishesSection({
           </div>
         </motion.form>
 
-        {/* Guest Wishes List (2 columns matching reference) */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-0.5">
-          {wishes.map((wish, idx) => (
-            <motion.article
-              key={wish.id}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: Math.min(idx * 0.08, 0.35) }}
-              className="rounded-xl border border-[#D4AF65]/80 bg-[#FFF9ED] p-3.5 shadow-sm"
-            >
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <h3 className="font-display text-xs font-bold text-[#5A0B14] truncate">
-                  {wish.sender_name}
-                </h3>
-                <Heart className="w-3.5 h-3.5 text-[#8E1622] shrink-0 fill-[#8E1622]/20" />
-              </div>
-              <p className="font-serif-body text-sm text-[#43070D] leading-snug break-words">
-                {wish.message}
-              </p>
-            </motion.article>
-          ))}
-        </div>
+        {/* Guest Wishes List (only shown when real wishes exist) */}
+        {wishes.length > 0 && (
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[340px] overflow-y-auto pr-0.5">
+            {wishes.map((wish, idx) => (
+              <motion.article
+                key={wish.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: Math.min(idx * 0.08, 0.35) }}
+                className="rounded-xl border border-[#D4AF65]/80 bg-[#FFF9ED] p-3.5 shadow-sm"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <h3 className="font-display text-xs font-bold text-[#5A0B14] truncate">
+                    {wish.sender_name}
+                  </h3>
+                  <Heart className="w-3.5 h-3.5 text-[#8E1622] shrink-0 fill-[#8E1622]/20" />
+                </div>
+                <p className="font-serif-body text-sm text-[#43070D] leading-snug break-words">
+                  {wish.message}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
