@@ -47,15 +47,15 @@ export function OpeningSection({
   return (
     <section
       id="opening"
-      className="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-[#43070D] bg-[radial-gradient(ellipse_at_center,_#650D16_0%,_#43070D_60%,_#290307_100%)] sm:py-4 sm:px-4 lg:p-0 lg:block"
+      className="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-[#43070D] bg-[radial-gradient(ellipse_at_center,_#650D16_0%,_#43070D_60%,_#290307_100%)] sm:py-4 sm:px-4 lg:p-0"
     >
       {/* Semantic heading for accessibility & SEO */}
       <h1 className="sr-only">
         {weddingConfig.brandTitle} — {weddingConfig.eventDateDisplay}
       </h1>
 
-      {/* Standalone Cover Frame: Fullscreen on Mobile, 9:16 Card on Tablet, Flush Right Column on Laptop (lg+) */}
-      <div className="relative w-full h-[100dvh] sm:h-[94dvh] sm:max-h-[900px] sm:w-auto sm:aspect-[9/16] max-w-[540px] sm:rounded-3xl sm:border-2 sm:border-[#D4AF65]/65 lg:w-full lg:h-[100dvh] lg:max-h-none lg:max-w-none lg:aspect-auto lg:rounded-none lg:border-0 overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)] bg-[#43070D]">
+      {/* Standalone Cover Frame: Always preserves 9:16 proportion fitted to viewport height on laptop */}
+      <div className="relative w-full h-[100dvh] sm:h-[94dvh] sm:max-h-[900px] sm:w-auto sm:aspect-[9/16] max-w-[540px] lg:h-[100dvh] lg:max-h-[860px] lg:w-auto lg:aspect-[9/16] lg:max-w-full sm:rounded-3xl sm:border-2 sm:border-[#D4AF65]/65 lg:rounded-none lg:border-y-0 lg:border-x lg:border-[#D4AF65]/35 overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)] bg-[#43070D]">
         {/* Original High-Res Gambar 1 Cover */}
         <motion.div
           initial={{ opacity: 0, scale: 1.04 }}
@@ -66,13 +66,13 @@ export function OpeningSection({
           <motion.img
             src={weddingConfig.couple.heroIllustration}
             alt="Undangan Pernikahan Pawit dan Novi — Minggu, 14 Maret 2027"
-            animate={{ scale: [1, 1.022, 1] }}
+            animate={{ scale: [1, 1.015, 1] }}
             transition={{
               duration: 16,
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="w-full h-full object-cover object-top select-none"
+            className="w-full h-full object-cover object-center select-none"
           />
         </motion.div>
 
@@ -158,13 +158,13 @@ export function OpeningSection({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.45 }}
-          className="absolute inset-x-0 bottom-5 sm:bottom-6 z-30 px-4 flex flex-col items-center gap-2.5"
+          className="absolute inset-x-0 bottom-3.5 sm:bottom-5 z-30 px-4 flex flex-col items-center gap-2"
         >
-          <div className="w-full max-w-[295px] sm:max-w-[325px] rounded-xl border border-[#D4AF65] bg-[#FAF1DF]/95 backdrop-blur-sm px-4 py-2 text-center shadow-[0_10px_28px_rgba(20,2,4,0.55)]">
-            <p className="font-ui text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#6E3B2B]">
+          <div className="w-full max-w-[260px] sm:max-w-[295px] rounded-xl border border-[#D4AF65] bg-[#FAF1DF]/95 backdrop-blur-sm px-3.5 py-1.5 text-center shadow-[0_10px_28px_rgba(20,2,4,0.55)]">
+            <p className="font-ui text-[9px] sm:text-[10px] uppercase tracking-[0.08em] text-[#6E3B2B]">
               Kepada Yth. Bapak/Ibu/Saudara/i:
             </p>
-            <p className="font-display text-sm sm:text-base font-bold text-[#43070D] mt-0.5 break-words">
+            <p className="font-display text-xs sm:text-sm font-bold text-[#43070D] mt-0.5 break-words">
               {guestName}
             </p>
           </div>
@@ -172,10 +172,10 @@ export function OpeningSection({
           <button
             type="button"
             onClick={() => onOpenInvitation()}
-            className="emerald-royal-btn animate-pulse-royal inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 font-display text-xs sm:text-sm tracking-[0.12em] uppercase text-[#F5E8D0] hover:brightness-110 active:scale-95 transition cursor-pointer"
+            className="emerald-royal-btn animate-pulse-royal inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 font-display text-[11px] sm:text-xs tracking-[0.12em] uppercase text-[#F5E8D0] hover:brightness-110 active:scale-95 transition cursor-pointer"
           >
             <span>Buka Undangan</span>
-            <MailOpen className="w-4 h-4 text-[#F0D696]" />
+            <MailOpen className="w-3.5 h-3.5 text-[#F0D696]" />
           </button>
         </motion.div>
       </div>

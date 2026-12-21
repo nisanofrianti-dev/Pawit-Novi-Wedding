@@ -161,7 +161,7 @@ export function WeddingInvitationApp({
   return (
     <div
       ref={containerRef}
-      className="min-h-screen w-full bg-[#43070D] bg-[radial-gradient(ellipse_at_top,_#650D16_0%,_#43070D_55%,_#290307_100%)] lg:grid lg:grid-cols-[1fr_520px] xl:grid-cols-[1fr_560px]"
+      className="min-h-screen w-full bg-[#43070D] bg-[radial-gradient(ellipse_at_top,_#650D16_0%,_#43070D_55%,_#290307_100%)] lg:grid lg:grid-cols-[1fr_450px] xl:grid-cols-[1fr_490px]"
     >
       {/* Persistent Split-Screen Left Showcase on Laptop/Desktop (lg+) */}
       <DesktopShowcasePanel />

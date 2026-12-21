@@ -17,13 +17,13 @@ export function DesktopShowcasePanel() {
       <motion.img
         src="/images/gallery/galeri-1.jpg"
         alt="Pawit dan Novi dalam busana adat Palembang Aesan Gede"
-        initial={{ scale: 1.05, opacity: 0.85 }}
-        animate={{ scale: [1.02, 1.06, 1.02], opacity: 1 }}
+        initial={{ scale: 1.02, opacity: 0.85 }}
+        animate={{ scale: [1, 1.02, 1], opacity: 1 }}
         transition={{
           scale: { duration: 22, repeat: Infinity, ease: "easeInOut" },
           opacity: { duration: 1.1, ease: "easeOut" },
         }}
-        className="absolute inset-0 w-full h-full object-cover object-[50%_36%]"
+        className="absolute inset-0 w-full h-full object-cover object-[50%_26%]"
       />
 
       {/* Warm Maroon-Gold Editorial Vignette */}

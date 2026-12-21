@@ -122,7 +122,7 @@ export function BrideGroomCard({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75, delay: delay + 0.15, ease: "easeOut" }}
-          className="relative z-20 h-full flex flex-col justify-end p-5 sm:p-6 text-left"
+          className="relative z-20 h-full flex flex-col justify-end p-5 sm:p-6 lg:p-3.5 xl:p-4 text-left"
         >
           <span className="font-ui text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase text-[#F4DA9B]">
             {person.roleLabel}
@@ -131,8 +131,8 @@ export function BrideGroomCard({
           <h3
             className={`mt-1.5 font-serif-body font-semibold text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] tracking-[-0.01em] whitespace-nowrap ${
               isBride
-                ? "text-[1.42rem] sm:text-[1.45rem] lg:text-[1.28rem] xl:text-[1.34rem]"
-                : "text-[1.28rem] sm:text-[1.34rem] lg:text-[1.16rem] xl:text-[1.22rem]"
+                ? "text-[1.42rem] sm:text-[1.45rem] lg:text-[1.12rem] xl:text-[1.22rem]"
+                : "text-[1.28rem] sm:text-[1.34rem] lg:text-[1.02rem] xl:text-[1.12rem]"
             }`}
           >
             {person.fullName}
